@@ -1,0 +1,31 @@
+  ### Below subnets are required by CM when doing the performance test.
+  ### https://wiki.corp.adobe.com/display/WEM/CM+Deploy+-+Performance+Test+Allow-listing
+  ### https://wiki.corp.adobe.com/display/cemcloud/AMS+CIDRs
+
+<RequireAny>
+
+  ### We make sure the environment variable AllowIP is enforced
+  Require env AllowIP
+  
+  ### Adobe IP ranges
+  # Icinga
+  Require ip 3.26.109.248/29
+
+  ### Adobe VPNs
+  # SanJose
+  Require ip 192.150.10.192/27 
+  #Lehi
+  Require ip 192.150.9.200/31 
+  #Virginia VPN
+  Require ip 192.147.118.254/32 
+  # Ottowa
+  Require ip 192.150.5.2/32
+  # Bucharest VPN
+  Require ip 193.105.140.131/32
+  # Dublin VPN
+  Require ip 193.104.215.11/32
+  # Hamburg VPN
+  Require ip 193.105.139.131/32
+  Require ip 192.150.10.192/27
+
+</RequireAny>

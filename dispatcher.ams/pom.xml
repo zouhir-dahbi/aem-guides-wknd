@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!-- ====================================================================== -->
+    <!-- P A R E N T  P R O J E C T  D E S C R I P T I O N                      -->
+    <!-- ====================================================================== -->
+    <parent>
+        <groupId>com.adobe.aem.guides</groupId>
+        <artifactId>aem-guides-wknd</artifactId>
+        <version>4.0.5-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>aem-guides-wknd.dispatcher.ams</artifactId>
+    <name>WKND Sites Project - Dispatcher</name>
+    <packaging>pom</packaging>
+    <description>HTTP &amp; Dispatcher configurations for WKND Sites Project</description>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <descriptors>
+                                <descriptor>assembly.xml</descriptor>
+                            </descriptors>
+                            <appendAssemblyId>false</appendAssemblyId>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <!-- enforce that immutable files are not touched: https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html -->
+                    <execution>
+                        <id>enforce-checksum-of-immutable-files</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/000_init_ootb_vars.conf</file>
+                                            <checksum>2d3bb37654c7b9c73df8b9c2d392c68e</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/000_init_ootb_vars.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/001_init_ams_vars.conf</file>
+                                            <checksum>1693e8e0151e3c153f35a881fa283e79</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/001_init_ams_vars.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/000_unhealthy_author.vhost</file>
+                                            <checksum>e14b95fc18cd072329a321c3eb7754b1</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/000_unhealthy_author.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/000_unhealthy_publish.vhost</file>
+                                            <checksum>392a53186a0682c198cfeea22c66c311</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/000_unhealthy_publish.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/aem_author.vhost</file>
+                                            <checksum>c04baa18ddbaef9d486d875ebec84d3e</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/aem_author.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/aem_flush.vhost</file>
+                                            <checksum>b3ae68e7b4ea30e64575663f3571227f</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/aem_flush.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/aem_flush_author.vhost</file>
+                                            <checksum>42d02e064f8dc2e418bd4d4598874e4d</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/aem_flush_author.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/aem_health.vhost</file>
+                                            <checksum>75f99577d9b02065203c4d840a2041b6</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/aem_health.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/aem_publish.vhost</file>
+                                            <checksum>d26cb75dfa6de930a5a3137d87a99925</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/aem_publish.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/available_vhosts/ams_lc.vhost</file>
+                                            <checksum>1efbb09ad0fbed4b6532acc8c8f7cf0a</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/available_vhosts/ams_lc.vhost</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/dispatcher_vhost.conf</file>
+                                            <checksum>34a7aa6cbad46879d9676a537d9bb848</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/dispatcher_vhost.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/logformat.conf</file>
+                                            <checksum>fb3638c79dc55eafbaa5073cfc4253e4</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/logformat.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/mimetypes3d.conf</file>
+                                            <checksum>8d4f14509cf5a73cbccf18a40d9cdfa9</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/mimetypes3d.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/mod_security.conf</file>
+                                            <checksum>bcd91f98f6280eedc97a26d7d944d556</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/mod_security.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/remoteip.conf</file>
+                                            <checksum>ba5ddd92f2463b515752eb777d539c9f</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/remoteip.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/rewrites/base_rewrite.rules</file>
+                                            <checksum>4b14d2fcade831a8c995c1b2a1df8c2c</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/rewrites/base_rewrite.rules</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/rewrites/xforwarded_forcessl_rewrite.rules</file>
+                                            <checksum>64a7172c71d02842a9a724df187d83e2</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/rewrites/xforwarded_forcessl_rewrite.rules</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/security.conf</file>
+                                            <checksum>ddd11bbe6e1c7fffe5a6ae5dec93778a</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/security.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/variables/ootb.vars</file>
+                                            <checksum>7440aeb03d7974b2ee6e5a4e758a755f</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/variables/ootb.vars</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/whitelists/000_base_whitelist.rules</file>
+                                            <checksum>58bf25bbeefb4b44686921a62578e5e4</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/whitelists/000_base_whitelist.rules</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/whitelists/997_adobe_whitelist.rules</file>
+                                            <checksum>1cea4207846bef5ae17430fdb09361dc</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/whitelists/997_adobe_whitelist.rules</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/whitelists/998_new_relic_whitelist.rules</file>
+                                            <checksum>47a547fc5bee8a73a306c05c6961d0b4</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/whitelists/998_new_relic_whitelist.rules</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.d/whitelists/999_cm_whitelist.rules</file>
+                                            <checksum>7195c26974e692798b3fbf2889b10419</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.d/whitelists/999_cm_whitelist.rules</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/available_farms/000_ams_catchall_farm.any</file>
+                                            <checksum>754a3d3364e15db404eeaf6013770643</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/available_farms/000_ams_catchall_farm.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/available_farms/001_ams_author_flush_farm.any</file>
+                                            <checksum>bfb312f7392346e975a37e8c4180bd54</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/available_farms/001_ams_author_flush_farm.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/available_farms/001_ams_publish_flush_farm.any</file>
+                                            <checksum>6551c3dc84b4eb16ef33d75ceab916ca</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/available_farms/001_ams_publish_flush_farm.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/available_farms/002_ams_author_farm.any</file>
+                                            <checksum>96f44849afd36f94b65c174c38bc7683</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/available_farms/002_ams_author_farm.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/available_farms/002_ams_lc_farm.any</file>
+                                            <checksum>c45ddd1fc4f507fc4b5fabe585ac54ff</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/available_farms/002_ams_lc_farm.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/available_farms/002_ams_publish_farm.any</file>
+                                            <checksum>d431bac241927bb3feee749d0031759c</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/available_farms/002_ams_publish_farm.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/cache/ams_author_cache.any</file>
+                                            <checksum>b49b0f8403ac6bd3e06b47ebfb233df3</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/cache/ams_author_cache.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/cache/ams_author_invalidate_allowed.any</file>
+                                            <checksum>9f5137baac7ae397712f19c975816b47</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/cache/ams_author_invalidate_allowed.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/cache/ams_publish_cache.any</file>
+                                            <checksum>3c2c97f967889f8ee48dcc1fd4e15e72</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/cache/ams_publish_cache.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/cache/ams_publish_invalidate_allowed.any</file>
+                                            <checksum>9f5137baac7ae397712f19c975816b47</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/cache/ams_publish_invalidate_allowed.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/clientheaders/ams_author_clientheaders.any</file>
+                                            <checksum>eb07068a43905a5b2f7dc197b0397897</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/clientheaders/ams_author_clientheaders.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/clientheaders/ams_common_clientheaders.any</file>
+                                            <checksum>51a6ced4f3ef97003bb1a1b08b92822a</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/clientheaders/ams_common_clientheaders.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/clientheaders/ams_lc_clientheaders.any</file>
+                                            <checksum>e8e2c1b6d84a542addebdb3ecd6eeb2b</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/clientheaders/ams_lc_clientheaders.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/clientheaders/ams_publish_clientheaders.any</file>
+                                            <checksum>eb5727319d510b3db48cd577d5183834</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/clientheaders/ams_publish_clientheaders.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/dispatcher.any</file>
+                                            <checksum>a3066b5c43ae7a5337ac6ce08cf9b326</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/dispatcher.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/filters/ams_author_filters.any</file>
+                                            <checksum>9dd220915de364e3136519de5b4a1ef3</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/filters/ams_author_filters.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/filters/ams_lc_filters.any</file>
+                                            <checksum>7cca136f3a3e6150634214e3c6408c2b</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/filters/ams_lc_filters.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/filters/ams_publish_filters.any</file>
+                                            <checksum>bb91b95e70b579ad461a25ce05357ac7</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/filters/ams_publish_filters.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/renders/ams_author_renders.any</file>
+                                            <checksum>e363ab0b9d7783d685dfa919fa070de8</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/renders/ams_author_renders.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/renders/ams_lc_renders.any</file>
+                                            <checksum>c5750d85a543f512c579abe64561857a</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/renders/ams_lc_renders.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/renders/ams_publish_renders.any</file>
+                                            <checksum>e630d0715018123ee3e92925a5142702</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/renders/ams_publish_renders.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/vhosts/ams_author_vhosts.any</file>
+                                            <checksum>335a5affda7e14fc15c3b2d03bdbd0ed</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/vhosts/ams_author_vhosts.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/vhosts/ams_lc_vhosts.any</file>
+                                            <checksum>46822f472c64466f483ce03fd438d9ab</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/vhosts/ams_lc_vhosts.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.dispatcher.d/vhosts/ams_publish_vhosts.any</file>
+                                            <checksum>66226688064c9fe289e890b79b8f1aab</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.dispatcher.d/vhosts/ams_publish_vhosts.any</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.modules.d/02-dispatcher.conf</file>
+                                            <checksum>05cb3f91b05c19aaae892f856d44fc52</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.modules.d/02-dispatcher.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf.modules.d/10-mod_security.conf</file>
+                                            <checksum>efb874b03a02b4637ef3807a8d2c50f7</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf.modules.d/10-mod_security.conf</message>
+                                        </requireTextFileChecksum>
+                                        <requireTextFileChecksum>
+                                            <file>src/conf/httpd.conf</file>
+                                            <checksum>58b5c2fed6c4f0731b258eff25e7b5e1</checksum>
+                                            <type>md5</type>
+                                            <message>There have been changes detected in a file which is supposed to be immutable according to https://helpx.adobe.com/experience-manager/kb/ams-dispatcher-manual/immutable-files.html: src/conf/httpd.conf</message>
+                                        </requireTextFileChecksum>
+
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
