@@ -1,0 +1,287 @@
+  ### Below subnets are required by CM when doing the performance test.
+  ### https://wiki.corp.adobe.com/display/WEM/CM+Deploy+-+Performance+Test+Allow-listing
+  ### Source data: 
+  # https://s3.amazonaws.com/nr-synthetics-assets/nat-ip-dnsname/production/ip-ranges.json
+
+
+<RequireAny>
+
+  ### We make sure the environment variable AllowIP is enforced
+  
+  Require env AllowIP
+
+  ##  Washington, DC, USA: 
+    Require ip 44.202.178.0/24
+    Require ip 44.202.180.0/23
+    Require ip 44.210.68.0/24
+    Require ip 44.210.110.0/25
+    Require ip 34.201.89.115/32
+    Require ip 35.168.185.185/32
+    Require ip 3.218.236.95/32
+    Require ip 52.21.22.43/32
+    Require ip 34.224.255.169/32
+    Require ip 52.44.71.247/32
+    Require ip 54.227.245.241/32
+    Require ip 3.221.145.110/32
+    Require ip 35.168.141.9/32
+    Require ip 3.221.27.116/32
+    Require ip 3.215.91.250/32
+    Require ip 3.220.18.219/32
+    Require ip 52.55.5.95/32
+    Require ip 3.226.130.207/32
+    Require ip 3.226.166.29/32
+    Require ip 3.221.162.190/32
+    Require ip 3.209.231.131/32
+    Require ip 34.231.42.238/32
+    
+  ##  Columbus, OH, USA: 
+    Require ip 3.145.224.0/24
+    Require ip 3.145.225.0/25
+    Require ip 3.145.234.0/24
+    Require ip 18.217.88.49/32
+    Require ip 18.221.231.23/32
+    Require ip 18.217.159.174/32
+    Require ip 3.130.159.252/32
+    Require ip 3.13.7.11/32
+    Require ip 3.130.155.242/32
+    
+  ##  San Francisco, CA, USA: 
+    Require ip 3.101.204.0/23
+    Require ip 3.101.212.0/24
+    Require ip 3.101.209.192/26
+    Require ip 13.56.137.180/32
+    Require ip 54.241.167.218/32
+    Require ip 54.241.52.158/32
+    Require ip 13.56.108.119/32
+    Require ip 13.56.174.59/32
+    Require ip 13.56.215.207/32
+    Require ip 54.241.225.13/32
+    Require ip 13.52.82.190/32
+    
+  ##  Portland, OR, USA: 
+    Require ip 35.89.46.0/23
+    Require ip 35.92.27.0/24
+    Require ip 54.203.193.46/32
+    Require ip 54.200.187.189/32
+    Require ip 34.212.63.124/32
+    Require ip 54.203.108.135/32
+    Require ip 52.36.251.118/32
+    Require ip 35.161.251.132/32
+    Require ip 44.236.111.66/32
+    Require ip 34.216.201.131/32
+    Require ip 54.203.35.154/32
+    Require ip 52.41.176.146/32
+    Require ip 54.70.67.57/32
+    Require ip 52.36.137.104/32
+    
+  ##  Montreal, Québec, CA: 
+    Require ip 3.99.200.0/24
+    Require ip 3.99.193.0/26
+    Require ip 3.99.253.128/25
+    Require ip 99.79.105.160/32
+    Require ip 3.96.243.128/32
+    Require ip 52.60.83.48/32
+    Require ip 35.182.104.198/32
+    Require ip 52.60.97.235/32
+    Require ip 3.97.226.155/32
+    Require ip 99.79.171.209/32
+    Require ip 35.182.62.100/32
+    Require ip 99.79.17.185/32
+    
+  ##  Dublin, IE: 
+    Require ip 3.251.231.0/24
+    Require ip 3.251.230.64/26
+    Require ip 3.252.47.0/25
+    Require ip 54.76.137.83/32
+    Require ip 34.241.198.127/32
+    Require ip 18.200.73.249/32
+    Require ip 99.81.135.174/32
+    Require ip 34.253.119.85/32
+    Require ip 34.242.252.249/32
+    Require ip 52.49.136.252/32
+    Require ip 54.194.249.4/32
+    Require ip 34.246.126.141/32
+    
+  ##  London, England, UK: 
+    Require ip 13.40.201.0/24
+    Require ip 13.40.208.0/25
+    Require ip 13.41.206.128/25
+    Require ip 13.41.206.64/26
+    Require ip 3.9.187.63/32
+    Require ip 35.177.175.106/32
+    Require ip 3.9.92.122/32
+    Require ip 35.177.31.93/32
+    Require ip 3.9.213.212/32
+    Require ip 35.178.22.102/32
+    Require ip 35.177.225.27/32
+    Require ip 3.10.3.62/32
+    Require ip 35.176.182.243/32
+    
+  ##  Paris, FR: 
+    Require ip 13.38.68.128/25
+    Require ip 13.38.68.64/26
+    Require ip 13.38.202.128/26
+    Require ip 13.38.202.192/28
+    Require ip 52.47.183.1/32
+    Require ip 52.47.138.207/32
+    Require ip 52.47.151.56/32
+    Require ip 15.188.0.93/32
+    Require ip 15.188.24.216/32
+    Require ip 35.180.222.79/32
+    
+  ##  Frankfurt, DE: 
+    Require ip 3.71.170.0/24
+    Require ip 3.71.103.96/27
+    Require ip 3.75.4.128/25
+    Require ip 52.58.229.238/32
+    Require ip 18.194.77.136/32
+    Require ip 35.157.232.3/32
+    Require ip 18.195.163.71/32
+    Require ip 35.158.225.167/32
+    Require ip 18.196.119.136/32
+    Require ip 18.196.204.231/32
+    Require ip 18.194.190.77/32
+    Require ip 52.58.190.36/32
+    
+  ##  Stockholm, SE: 
+    Require ip 16.16.1.128/25
+    Require ip 13.50.68.0/26
+    Require ip 13.48.9.24/32
+    Require ip 13.48.110.136/32
+    Require ip 13.53.195.221/32
+    Require ip 13.48.93.230/32
+    Require ip 13.48.119.249/32
+    Require ip 13.48.122.131/32
+    
+  ##  Milan, IT: 
+    Require ip 15.160.105.128/25
+    Require ip 18.102.58.0/26
+    Require ip 15.161.119.200/32
+    Require ip 15.161.69.157/32
+    Require ip 15.161.87.25/32
+    Require ip 15.161.30.132/32
+    Require ip 15.161.19.109/32
+    Require ip 15.161.170.5/32
+    
+  ##  Tokyo, JP: 
+    Require ip 35.77.208.0/24
+    Require ip 35.79.233.64/26
+    Require ip 35.79.233.128/28
+    Require ip 54.250.11.193/32
+    Require ip 52.193.74.189/32
+    Require ip 3.113.159.236/32
+    Require ip 18.177.40.17/32
+    Require ip 13.114.248.197/32
+    Require ip 3.113.102.86/32
+    Require ip 52.68.223.178/32
+    Require ip 3.114.36.82/32
+    Require ip 35.72.129.240/32
+    Require ip 3.113.168.207/32
+    Require ip 3.114.96.177/32
+    Require ip 35.73.187.89/32
+    
+  ##  Seoul, KR: 
+    Require ip 3.38.229.128/25
+    Require ip 15.165.193.192/26
+    Require ip 52.79.48.153/32
+    Require ip 52.79.128.135/32
+    Require ip 52.79.210.83/32
+    Require ip 3.34.173.249/32
+    Require ip 13.124.210.74/32
+    Require ip 52.78.104.15/32
+    Require ip 15.164.119.0/32
+    Require ip 13.125.155.211/32
+    
+  ##  Singapore, SG: 
+    Require ip 13.214.242.0/25
+    Require ip 13.214.223.192/26
+    Require ip 18.141.238.128/25
+    Require ip 52.76.65.141/32
+    Require ip 18.139.186.140/32
+    Require ip 3.0.242.34/32
+    Require ip 18.139.152.11/32
+    Require ip 13.228.35.210/32
+    Require ip 13.228.39.146/32
+    Require ip 52.76.41.181/32
+    Require ip 18.138.16.42/32
+    Require ip 54.179.195.220/32
+    Require ip 18.138.125.43/32
+    Require ip 3.0.28.216/32
+    Require ip 18.139.249.51/32
+    
+  ##  Sydney, AU: 
+    Require ip 3.26.252.0/24
+    Require ip 3.26.245.128/25
+    Require ip 3.27.51.0/25
+    Require ip 13.55.231.24/32
+    Require ip 13.239.163.169/32
+    Require ip 13.237.52.169/32
+    Require ip 54.79.127.20/32
+    Require ip 54.153.159.26/32
+    Require ip 13.55.72.115/32
+    Require ip 13.237.25.50/32
+    Require ip 52.64.34.29/32
+    Require ip 3.104.27.23/32
+    
+  ##  Mumbai, IN: 
+    Require ip 3.110.73.192/26
+    Require ip 3.111.138.0/25
+    Require ip 43.205.150.128/26
+    Require ip 43.204.166.240/28
+    Require ip 65.1.222.35/32
+    Require ip 13.127.97.140/32
+    Require ip 13.127.48.170/32
+    Require ip 13.234.196.179/32
+    Require ip 15.207.93.61/32
+    Require ip 13.235.112.208/32
+
+  ##  Hong Kong, HK: 
+    Require ip 16.163.86.128/26
+    Require ip 16.163.220.0/25
+    Require ip 43.198.20.64/26
+    Require ip 43.198.20.128/28
+    Require ip 18.162.140.46/32
+    Require ip 18.162.37.58/32
+    Require ip 18.162.37.84/32
+    Require ip 18.162.84.186/32
+    Require ip 18.162.159.153/32
+    Require ip 18.162.240.143/32
+    
+  ##  São Paulo, BR: 
+    Require ip 15.228.171.128/25
+    Require ip 15.229.44.0/26
+    Require ip 15.229.52.128/26
+    Require ip 15.229.52.80/28
+    Require ip 18.229.241.206/32
+    Require ip 52.67.114.110/32
+    Require ip 18.231.56.185/32
+    Require ip 18.229.16.152/32
+    Require ip 54.94.27.80/32
+    Require ip 18.229.8.13/32
+    Require ip 18.229.104.97/32
+    Require ip 18.229.121.209/32
+    Require ip 54.207.198.234/32
+    
+  ##  Manama, BH: 
+    Require ip 157.241.17.0/26
+    Require ip 157.241.55.64/26
+    Require ip 157.175.118.77/32
+    Require ip 157.175.21.254/32
+    Require ip 157.175.116.90/32
+    Require ip 157.175.27.172/32
+    Require ip 157.175.106.232/32
+    Require ip 157.175.115.252/32
+    
+  ##  Cape Town, ZA: 
+    Require ip 13.245.248.192/26
+    Require ip 13.245.248.160/27
+    Require ip 13.246.147.0/26
+    Require ip 13.244.134.146/32
+    Require ip 13.245.57.13/32
+    Require ip 13.244.44.41/32
+    Require ip 13.245.47.145/32
+    Require ip 13.244.152.204/32
+    Require ip 13.245.42.49/32
+
+</RequireAny>
+
